@@ -137,7 +137,7 @@ export const NoticeDetailPage: React.FC = () => {
 
       <div className="mt-6 flex gap-4">
         <a
-          href={`https://ted.europa.eu/udl?uri=TED:NOTICE:${notice.id}`}
+          href={`https://ted.europa.eu/en/notice/-/detail/${notice.id}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block"

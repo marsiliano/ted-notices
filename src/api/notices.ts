@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import type { SearchNoticesRequest, SearchNoticesResponse } from './types';
+import type { SearchNoticesRequest, SearchNoticesResponse, TedApiResponse } from './types';
 import { TED_API_VERSION, DEFAULT_FIELDS } from '../utils/constants';
 
 /**
@@ -16,15 +16,15 @@ export async function searchNotices(
     paginationMode: params.paginationMode || 'PAGE_NUMBER',
   };
 
-  const response = await apiClient.post(
+  const response = await apiClient.post<TedApiResponse>(
     `/${TED_API_VERSION}/notices/search`,
     requestBody
   );
 
   return {
-    total: response.data.total || 0,
+    total: response.data.totalNoticeCount || 0,
     notices: response.data.notices || [],
-    nextToken: response.data.nextToken,
+    nextToken: response.data.iterationNextToken,
   };
 }
 
@@ -34,7 +34,7 @@ export async function searchNotices(
  */
 export async function getNoticeById(noticeId: string): Promise<any> {
   const response = await searchNotices({
-    query: `ND=[${noticeId}]`,
+    query: `ND=${noticeId}`,
     fields: DEFAULT_FIELDS,
     limit: 1,
   });

@@ -93,15 +93,9 @@ This application uses the official TED Europa API for public procurement data. T
 npm run build
 ```
 
-The build output will be in the `dist/` directory, ready for deployment to any static hosting service.
+The build output will be in the `dist/` directory, ready for deployment.
 
 ## Deployment
-
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Import the project in Vercel
-3. Deploy (automatic on every commit)
 
 ### Netlify
 

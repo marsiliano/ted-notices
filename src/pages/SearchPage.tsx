@@ -76,6 +76,11 @@ export const SearchPage: React.FC = () => {
     (filters.countries && filters.countries.length > 0) ||
     filters.dateFrom || filters.dateTo || filters.cpvCode;
 
+  // Debug: log filter state
+  console.log('Filters:', filters);
+  console.log('Has active search:', hasActiveSearch);
+  console.log('Results:', { total, noticesCount: notices.length, isLoading, isError });
+
   return (
     <div>
       <h1 className="text-3xl font-bold text-gray-900 mb-8">
